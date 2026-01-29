@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Bryleigh Hinrichs, the artisan behind Generationally Handmade. Learn about the passion and tradition behind every handcrafted piece.">
+    <title>About | Generationally Handmade</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .about-hero {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-background) 100%);
+        }
+
+        .about-hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-hero-image img {
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .story-section {
+            padding: 5rem 2rem;
+            background-color: var(--color-white);
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .story-content p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .values-section {
+            padding: 5rem 2rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .value-card {
+            background-color: var(--color-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        .value-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .process-section {
+            padding: 5rem 2rem;
+            background-color: var(--color-white);
+        }
+
+        .process-steps {
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: start;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero-image {
+                order: -1;
+            }
+
+            .process-step {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .step-number {
+                margin: 0 auto;
+            }
+
+            .step-content {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Generationally Handmade" class="logo-image">
+                </a>
+
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="custom-orders.html" class="nav-link">Custom Orders</a></li>
+                    <li><a href="about.html" class="nav-link active">About</a></li>
+                    <li><a href="vendor-shows.html" class="nav-link">Vendor Shows</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <button class="snipcart-checkout cart-button" aria-label="Shopping cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="snipcart-items-count"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <div class="about-hero-text">
+                <h1>Hi, I'm Bryleigh!</h1>
+                <p style="font-size: 1.25rem; line-height: 1.6;">I'm the heart and hands behind Generationally Handmade. What started as a childhood hobby taught by my grandmother has blossomed into a passion for creating beautiful, handcrafted crochet pieces that bring warmth and joy to people's lives.</p>
+            </div>
+            <div class="about-hero-image">
+                <img src="images/bryleigh-portrait.jpg" alt="Bryleigh Hinrichs" onerror="this.src='https://via.placeholder.com/600x600/E89F7D/4A3728?text=Bryleigh'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="story-content">
+            <h2 style="text-align: center; margin-bottom: 2rem;">My Story</h2>
+
+            <p>Growing up, I spent countless hours sitting next to my grandmother, watching her hands work magic with yarn and a crochet hook. She taught me not just the stitches, but the love, patience, and care that goes into every piece. Those moments shaped who I am today.</p>
+
+            <p>Crochet isn't just a craft to me—it's a connection to my family's history, a meditation, and a way to create something meaningful with my own hands. Every blanket, every amigurumi, every cozy scarf carries a piece of that generational love and tradition.</p>
+
+            <p>In 2024, I decided to share this passion more widely by starting Generationally Handmade. Based in Geneva, Nebraska, I create each piece in my home studio, putting the same care into every item whether it's a custom order or something ready-made for my shop.</p>
+
+            <p>When you purchase from Generationally Handmade, you're not just getting a beautiful handcrafted item—you're supporting a small business, preserving traditional crafts, and bringing a piece of handmade love into your home or the life of someone special.</p>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Drives Me</h2>
+                <p class="section-subtitle">The values behind every piece</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h3>Made with Love</h3>
+                    <p>Every stitch is crafted with care and attention, ensuring each piece is made to last and cherish.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Quality Materials</h3>
+                    <p>I use only premium yarns and materials to ensure your handmade item is soft, durable, and beautiful.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3>Personal Touch</h3>
+                    <p>Whether custom or ready-made, each item receives individual attention and is made just for you.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Generational Craft</h3>
+                    <p>Honoring traditional techniques passed down through generations while adding my own creative touch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How I Work</h2>
+                <p class="section-subtitle">From concept to creation</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Design & Planning</h3>
+                        <p>Every project starts with careful planning—selecting the perfect pattern, choosing premium yarns, and considering colors that will bring the piece to life.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Handcrafting</h3>
+                        <p>Using traditional crochet techniques, I carefully work each stitch by hand. This process can take hours or even days, depending on the complexity of the piece.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Quality Check</h3>
+                        <p>Before any item leaves my studio, I inspect it thoroughly to ensure it meets my standards for quality, craftsmanship, and beauty.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Packaging & Delivery</h3>
+                        <p>Each piece is carefully packaged to arrive in perfect condition, ready to bring warmth and joy to its new home.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="custom-cta">
+        <div class="container">
+            <div class="custom-cta-content">
+                <h2>Let's Create Something Together</h2>
+                <p>Whether you have a specific vision or want to browse my ready-made collection, I'd love to help you find or create the perfect piece.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                    <a href="custom-orders.html" class="btn btn-secondary" style="background-color: transparent; border-color: white; color: white;">Custom Order</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Generationally Handmade</h3>
+                    <p>Handcrafted crochet items made with love</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#FAF8F5" stroke-width="2"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="#FAF8F5"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="custom-orders.html">Custom Orders</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vendor-shows.html">Vendor Shows</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>320 S 12th St</li>
+                        <li>Geneva, NE</li>
+                        <li><a href="mailto:bryleigh@genorationallyhandmade.com">bryleigh@genorationallyhandmade.com</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Generationally Handmade by Bryleigh Hinrichs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script async src="https://cdn.snipcart.com/themes/v3.2.1/default/snipcart.js"></script>
+    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_API_KEY"></div>
+</body>
+</html>

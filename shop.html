@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop handcrafted crochet items - blankets, amigurumi, scarves, and more. Custom orders available.">
+    <title>Shop | Generationally Handmade</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.2.1/default/snipcart.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .shop-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-background) 100%);
+        }
+
+        .shop-header h1 {
+            margin-bottom: 1rem;
+        }
+
+        .shop-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 0 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--color-white);
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .shop-content {
+            padding: 3rem 0;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .no-products {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--color-text);
+            font-size: 1.125rem;
+        }
+
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Generationally Handmade" class="logo-image">
+                </a>
+
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                    <li><a href="custom-orders.html" class="nav-link">Custom Orders</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="vendor-shows.html" class="nav-link">Vendor Shows</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <button class="snipcart-checkout cart-button" aria-label="Shopping cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="snipcart-items-count"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Shop Header -->
+    <section class="shop-header">
+        <div class="container">
+            <h1>Our Handcrafted Collection</h1>
+            <p>Each piece is lovingly handmade with premium yarn and attention to detail</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="shop-filters">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="blankets">Blankets</button>
+        <button class="filter-btn" data-filter="amigurumi">Amigurumi</button>
+        <button class="filter-btn" data-filter="apparel">Apparel</button>
+        <button class="filter-btn" data-filter="home-decor">Home Decor</button>
+    </div>
+
+    <!-- Products Grid -->
+    <section class="shop-content">
+        <div class="products-container">
+            <!-- Blankets -->
+            <div class="product-card" data-category="blankets">
+                <div class="product-image">
+                    <img src="images/products/blanket-01.jpg" alt="Cozy Throw Blanket" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Cozy+Blanket'">
+                    <div class="product-badge">New</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Cozy Throw Blanket</h3>
+                    <p class="product-description">Soft and warm, perfect for any season</p>
+                    <div class="product-footer">
+                        <span class="product-price">$65.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="blanket-001"
+                            data-item-price="65.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade crochet throw blanket"
+                            data-item-image="images/products/blanket-01.jpg"
+                            data-item-name="Cozy Throw Blanket"
+                            data-item-categories="blankets">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="blankets">
+                <div class="product-image">
+                    <img src="images/products/blanket-02.jpg" alt="Baby Blanket" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Baby+Blanket'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Baby Blanket</h3>
+                    <p class="product-description">Gentle and soft for your little one</p>
+                    <div class="product-footer">
+                        <span class="product-price">$45.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="blanket-002"
+                            data-item-price="45.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade baby blanket"
+                            data-item-image="images/products/blanket-02.jpg"
+                            data-item-name="Baby Blanket"
+                            data-item-categories="blankets">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="blankets">
+                <div class="product-image">
+                    <img src="images/products/blanket-03.jpg" alt="Granny Square Afghan" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Afghan+Blanket'">
+                    <div class="product-badge">Popular</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Granny Square Afghan</h3>
+                    <p class="product-description">Classic design with vibrant colors</p>
+                    <div class="product-footer">
+                        <span class="product-price">$85.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="blanket-003"
+                            data-item-price="85.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Classic granny square afghan"
+                            data-item-image="images/products/blanket-03.jpg"
+                            data-item-name="Granny Square Afghan"
+                            data-item-categories="blankets">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Amigurumi -->
+            <div class="product-card" data-category="amigurumi">
+                <div class="product-image">
+                    <img src="images/products/ami-bunny.jpg" alt="Amigurumi Bunny" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Bunny'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Amigurumi Bunny</h3>
+                    <p class="product-description">Adorable handcrafted stuffed animal</p>
+                    <div class="product-footer">
+                        <span class="product-price">$28.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="ami-001"
+                            data-item-price="28.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade amigurumi bunny"
+                            data-item-image="images/products/ami-bunny.jpg"
+                            data-item-name="Amigurumi Bunny"
+                            data-item-categories="amigurumi">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="amigurumi">
+                <div class="product-image">
+                    <img src="images/products/ami-bear.jpg" alt="Teddy Bear" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Teddy+Bear'">
+                    <div class="product-badge">New</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Teddy Bear</h3>
+                    <p class="product-description">Classic cuddly companion</p>
+                    <div class="product-footer">
+                        <span class="product-price">$32.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="ami-002"
+                            data-item-price="32.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade teddy bear"
+                            data-item-image="images/products/ami-bear.jpg"
+                            data-item-name="Teddy Bear"
+                            data-item-categories="amigurumi">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="amigurumi">
+                <div class="product-image">
+                    <img src="images/products/ami-octopus.jpg" alt="Baby Octopus" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Octopus'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Baby Octopus</h3>
+                    <p class="product-description">Cute and colorful sea creature</p>
+                    <div class="product-footer">
+                        <span class="product-price">$25.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="ami-003"
+                            data-item-price="25.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade amigurumi octopus"
+                            data-item-image="images/products/ami-octopus.jpg"
+                            data-item-name="Baby Octopus"
+                            data-item-categories="amigurumi">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apparel -->
+            <div class="product-card" data-category="apparel">
+                <div class="product-image">
+                    <img src="images/products/scarf-01.jpg" alt="Chunky Winter Scarf" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Winter+Scarf'">
+                    <div class="product-badge">Popular</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Chunky Winter Scarf</h3>
+                    <p class="product-description">Warm and stylish for cold days</p>
+                    <div class="product-footer">
+                        <span class="product-price">$35.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="scarf-001"
+                            data-item-price="35.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade chunky winter scarf"
+                            data-item-image="images/products/scarf-01.jpg"
+                            data-item-name="Chunky Winter Scarf"
+                            data-item-categories="apparel">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="apparel">
+                <div class="product-image">
+                    <img src="images/products/hat-01.jpg" alt="Beanie Hat" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Beanie+Hat'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Beanie Hat</h3>
+                    <p class="product-description">Cozy and comfortable winter hat</p>
+                    <div class="product-footer">
+                        <span class="product-price">$28.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="hat-001"
+                            data-item-price="28.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade beanie hat"
+                            data-item-image="images/products/hat-01.jpg"
+                            data-item-name="Beanie Hat"
+                            data-item-categories="apparel">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="apparel">
+                <div class="product-image">
+                    <img src="images/products/mittens-01.jpg" alt="Winter Mittens" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Mittens'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Winter Mittens</h3>
+                    <p class="product-description">Keep your hands warm and toasty</p>
+                    <div class="product-footer">
+                        <span class="product-price">$22.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="mittens-001"
+                            data-item-price="22.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade winter mittens"
+                            data-item-image="images/products/mittens-01.jpg"
+                            data-item-name="Winter Mittens"
+                            data-item-categories="apparel">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Decor -->
+            <div class="product-card" data-category="home-decor">
+                <div class="product-image">
+                    <img src="images/products/coasters-01.jpg" alt="Coaster Set" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Coasters'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Coaster Set (4)</h3>
+                    <p class="product-description">Protect your surfaces in style</p>
+                    <div class="product-footer">
+                        <span class="product-price">$18.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="coaster-001"
+                            data-item-price="18.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Set of 4 handmade coasters"
+                            data-item-image="images/products/coasters-01.jpg"
+                            data-item-name="Coaster Set (4)"
+                            data-item-categories="home-decor">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="home-decor">
+                <div class="product-image">
+                    <img src="images/products/basket-01.jpg" alt="Storage Basket" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Basket'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Storage Basket</h3>
+                    <p class="product-description">Organize with handmade charm</p>
+                    <div class="product-footer">
+                        <span class="product-price">$42.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="basket-001"
+                            data-item-price="42.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade storage basket"
+                            data-item-image="images/products/basket-01.jpg"
+                            data-item-name="Storage Basket"
+                            data-item-categories="home-decor">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="home-decor">
+                <div class="product-image">
+                    <img src="images/products/pillow-01.jpg" alt="Decorative Pillow" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Pillow'">
+                    <div class="product-badge">New</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Decorative Pillow</h3>
+                    <p class="product-description">Add comfort and style to any room</p>
+                    <div class="product-footer">
+                        <span class="product-price">$38.00</span>
+                        <button
+                            class="btn btn-small snipcart-add-item"
+                            data-item-id="pillow-001"
+                            data-item-price="38.00"
+                            data-item-url="/shop.html"
+                            data-item-description="Handmade decorative pillow"
+                            data-item-image="images/products/pillow-01.jpg"
+                            data-item-name="Decorative Pillow"
+                            data-item-categories="home-decor">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Order CTA -->
+    <section class="custom-cta">
+        <div class="container">
+            <div class="custom-cta-content">
+                <h2>Don't See What You're Looking For?</h2>
+                <p>I'd love to create a custom piece just for you! Choose your colors, size, and design.</p>
+                <a href="custom-orders.html" class="btn btn-primary">Request Custom Order</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Generationally Handmade</h3>
+                    <p>Handcrafted crochet items made with love</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#FAF8F5" stroke-width="2"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="#FAF8F5"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="custom-orders.html">Custom Orders</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vendor-shows.html">Vendor Shows</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>320 S 12th St</li>
+                        <li>Geneva, NE</li>
+                        <li><a href="mailto:bryleigh@genorationallyhandmade.com">bryleigh@genorationallyhandmade.com</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Generationally Handmade by Bryleigh Hinrichs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Product filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const category = card.getAttribute('data-category');
+                        card.style.display = category === filter ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script async src="https://cdn.snipcart.com/themes/v3.2.1/default/snipcart.js"></script>
+    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_API_KEY"></div>
+</body>
+</html>

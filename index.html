@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generationally Handmade - Handcrafted crochet items by Bryleigh Hinrichs. Custom and ready-made crochet blankets, amigurumi, and more in Geneva, Nebraska.">
+    <meta name="keywords" content="handmade crochet, custom crochet, crochet blankets, amigurumi, handcrafted gifts, Geneva Nebraska">
+    <title>Generationally Handmade | Handcrafted Crochet by Bryleigh Hinrichs</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Snipcart -->
+    <link rel="preconnect" href="https://app.snipcart.com">
+    <link rel="preconnect" href="https://cdn.snipcart.com">
+    <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.2.1/default/snipcart.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Generationally Handmade" class="logo-image">
+                </a>
+
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="custom-orders.html" class="nav-link">Custom Orders</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="vendor-shows.html" class="nav-link">Vendor Shows</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <button class="snipcart-checkout cart-button" aria-label="Shopping cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="snipcart-items-count"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Crafted with Love,<br>Made to Last</h1>
+                <p class="hero-subtitle">Handcrafted crochet items that carry warmth, tradition, and timeless beauty into your home.</p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                    <a href="custom-orders.html" class="btn btn-secondary">Custom Orders</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-logo-showcase">
+                    <img src="images/logo.png" alt="Generationally Handmade Logo" class="hero-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Handcrafted with care, designed with love</p>
+            </div>
+
+            <div class="product-grid">
+                <!-- Sample Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/products/sample-blanket.jpg" alt="Cozy Handmade Blanket" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Cozy+Blanket'">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Cozy Throw Blanket</h3>
+                        <p class="product-description">Soft and warm, perfect for any season</p>
+                        <div class="product-footer">
+                            <span class="product-price">$65.00</span>
+                            <button
+                                class="btn btn-small snipcart-add-item"
+                                data-item-id="blanket-001"
+                                data-item-price="65.00"
+                                data-item-url="/shop.html"
+                                data-item-description="Handmade crochet throw blanket"
+                                data-item-image="images/products/sample-blanket.jpg"
+                                data-item-name="Cozy Throw Blanket">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/products/sample-amigurumi.jpg" alt="Cute Amigurumi" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Amigurumi'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Amigurumi Bunny</h3>
+                        <p class="product-description">Adorable handcrafted stuffed animal</p>
+                        <div class="product-footer">
+                            <span class="product-price">$28.00</span>
+                            <button
+                                class="btn btn-small snipcart-add-item"
+                                data-item-id="amigurumi-001"
+                                data-item-price="28.00"
+                                data-item-url="/shop.html"
+                                data-item-description="Handmade amigurumi bunny"
+                                data-item-image="images/products/sample-amigurumi.jpg"
+                                data-item-name="Amigurumi Bunny">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/products/sample-scarf.jpg" alt="Winter Scarf" onerror="this.src='https://via.placeholder.com/400x400/E89F7D/4A3728?text=Winter+Scarf'">
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Chunky Winter Scarf</h3>
+                        <p class="product-description">Warm and stylish for cold days</p>
+                        <div class="product-footer">
+                            <span class="product-price">$35.00</span>
+                            <button
+                                class="btn btn-small snipcart-add-item"
+                                data-item-id="scarf-001"
+                                data-item-price="35.00"
+                                data-item-url="/shop.html"
+                                data-item-description="Handmade chunky winter scarf"
+                                data-item-image="images/products/sample-scarf.jpg"
+                                data-item-name="Chunky Winter Scarf">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-cta">
+                <a href="shop.html" class="btn btn-primary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="about-preview">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Handcrafted with Heart</h2>
+                    <p>Hi, I'm Bryleigh Hinrichs! Each piece I create is made with love, care, and a connection to generations of craftsmanship. From cozy blankets to adorable amigurumi, every stitch carries a story.</p>
+                    <p>Whether you're looking for a special gift or something beautiful for your home, I'd love to create something just for you.</p>
+                    <a href="about.html" class="btn btn-secondary">Learn More About Me</a>
+                </div>
+                <div class="about-image">
+                    <img src="images/about-preview.jpg" alt="Bryleigh at work" onerror="this.src='https://via.placeholder.com/500x500/E89F7D/4A3728?text=Bryleigh+Crafting'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Orders CTA -->
+    <section class="custom-cta">
+        <div class="container">
+            <div class="custom-cta-content">
+                <div class="custom-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        <path d="M12 14v7m-3-3l3 3 3-3"></path>
+                    </svg>
+                </div>
+                <h2>Have Something Special in Mind?</h2>
+                <p>I love bringing your ideas to life! Whether it's a custom blanket in your favorite colors, a personalized amigurumi, or a special gift, let's create something unique together.</p>
+                <a href="custom-orders.html" class="btn btn-primary">Request a Custom Order</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendor Shows -->
+    <section class="vendor-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Find Me at Local Events</h2>
+                <p class="section-subtitle">Come see my work in person!</p>
+            </div>
+
+            <div class="vendor-grid">
+                <div class="vendor-card">
+                    <div class="vendor-date">
+                        <span class="date-month">Mar</span>
+                        <span class="date-day">15</span>
+                    </div>
+                    <div class="vendor-info">
+                        <h3>Spring Craft Fair</h3>
+                        <p class="vendor-location">Geneva Community Center, Geneva, NE</p>
+                        <p class="vendor-time">10:00 AM - 4:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="vendor-card">
+                    <div class="vendor-date">
+                        <span class="date-month">Apr</span>
+                        <span class="date-day">22</span>
+                    </div>
+                    <div class="vendor-info">
+                        <h3>Artisan Market</h3>
+                        <p class="vendor-location">Downtown Square, Fairbury, NE</p>
+                        <p class="vendor-time">9:00 AM - 3:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-cta">
+                <a href="vendor-shows.html" class="btn btn-secondary">View All Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Connected</h2>
+                <p>Get updates on new products, upcoming vendor shows, and special offers!</p>
+                <form class="newsletter-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Generationally Handmade</h3>
+                    <p>Handcrafted crochet items made with love</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#FAF8F5" stroke-width="2"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="#FAF8F5"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="custom-orders.html">Custom Orders</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vendor-shows.html">Vendor Shows</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>320 S 12th St</li>
+                        <li>Geneva, NE</li>
+                        <li><a href="mailto:bryleigh@genorationallyhandmade.com">bryleigh@genorationallyhandmade.com</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Generationally Handmade by Bryleigh Hinrichs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script async src="https://cdn.snipcart.com/themes/v3.2.1/default/snipcart.js"></script>
+    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_API_KEY"></div>
+</body>
+</html>

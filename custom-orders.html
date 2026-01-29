@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request a custom handmade crochet item. Choose your colors, size, and design for a personalized creation.">
+    <title>Custom Orders | Generationally Handmade</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .custom-header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-background) 100%);
+        }
+
+        .custom-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .custom-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .custom-intro p {
+            font-size: 1.125rem;
+            color: var(--color-text);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .custom-form {
+            background-color: var(--color-white);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--color-accent);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-text);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 0.5rem;
+            color: var(--color-text);
+            opacity: 0.7;
+            font-size: 0.875rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .color-checkbox {
+            display: none;
+        }
+
+        .color-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--color-accent);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .color-checkbox:checked + .color-label {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        .color-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background-color: var(--color-accent);
+            border: 2px dashed var(--color-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-input-label:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .inspiration-gallery {
+            margin: 3rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .custom-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .color-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Generationally Handmade" class="logo-image">
+                </a>
+
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="custom-orders.html" class="nav-link active">Custom Orders</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="vendor-shows.html" class="nav-link">Vendor Shows</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <button class="snipcart-checkout cart-button" aria-label="Shopping cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="snipcart-items-count"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Header -->
+    <section class="custom-header">
+        <div class="container">
+            <h1>Custom Orders</h1>
+            <p>Let's create something special together!</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="custom-content">
+        <div class="custom-intro">
+            <h2>Bring Your Vision to Life</h2>
+            <p>Every custom piece is crafted with the same care and attention as my ready-made items, but tailored specifically to your preferences. Whether you have a clear vision or need guidance, I'm here to help create something uniquely yours.</p>
+        </div>
+
+        <!-- Custom Order Form -->
+        <form class="custom-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data">
+            <h3 style="margin-bottom: 2rem; color: var(--color-primary);">Tell Me About Your Project</h3>
+
+            <!-- Contact Information -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="deadline">Deadline/Event Date</label>
+                    <input type="date" id="deadline" name="deadline">
+                    <small>Optional - helps me plan timeline</small>
+                </div>
+            </div>
+
+            <!-- Project Details -->
+            <div class="form-group">
+                <label for="item-type">What would you like me to make? *</label>
+                <select id="item-type" name="item-type" required>
+                    <option value="">Select an item type...</option>
+                    <option value="blanket">Blanket/Throw</option>
+                    <option value="baby-blanket">Baby Blanket</option>
+                    <option value="amigurumi">Amigurumi/Stuffed Animal</option>
+                    <option value="scarf">Scarf</option>
+                    <option value="hat">Hat/Beanie</option>
+                    <option value="mittens">Mittens/Gloves</option>
+                    <option value="home-decor">Home Decor (Basket, Coasters, etc.)</option>
+                    <option value="clothing">Clothing Item</option>
+                    <option value="other">Other (Please Specify)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="size">Size/Dimensions</label>
+                <input type="text" id="size" name="size" placeholder="e.g., 50x60 inches, Adult Medium, etc.">
+                <small>Please be as specific as possible</small>
+            </div>
+
+            <!-- Color Preferences -->
+            <div class="form-group">
+                <label>Color Preferences</label>
+                <small style="margin-top: 0;">Select all colors you'd like to include (you can select multiple)</small>
+                <div class="color-options">
+                    <div>
+                        <input type="checkbox" id="color-white" name="colors" value="White" class="color-checkbox">
+                        <label for="color-white" class="color-label">
+                            <span class="color-swatch" style="background-color: #FFFFFF; border: 2px solid #ccc;"></span>
+                            White
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-cream" name="colors" value="Cream" class="color-checkbox">
+                        <label for="color-cream" class="color-label">
+                            <span class="color-swatch" style="background-color: #F5EFE7;"></span>
+                            Cream
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-beige" name="colors" value="Beige" class="color-checkbox">
+                        <label for="color-beige" class="color-label">
+                            <span class="color-swatch" style="background-color: #D4C5B0;"></span>
+                            Beige
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-brown" name="colors" value="Brown" class="color-checkbox">
+                        <label for="color-brown" class="color-label">
+                            <span class="color-swatch" style="background-color: #8B6F47;"></span>
+                            Brown
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-peach" name="colors" value="Peach" class="color-checkbox">
+                        <label for="color-peach" class="color-label">
+                            <span class="color-swatch" style="background-color: #E89F7D;"></span>
+                            Peach
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-pink" name="colors" value="Pink" class="color-checkbox">
+                        <label for="color-pink" class="color-label">
+                            <span class="color-swatch" style="background-color: #FFB6C1;"></span>
+                            Pink
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-blue" name="colors" value="Blue" class="color-checkbox">
+                        <label for="color-blue" class="color-label">
+                            <span class="color-swatch" style="background-color: #87CEEB;"></span>
+                            Blue
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-green" name="colors" value="Green" class="color-checkbox">
+                        <label for="color-green" class="color-label">
+                            <span class="color-swatch" style="background-color: #90EE90;"></span>
+                            Green
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-yellow" name="colors" value="Yellow" class="color-checkbox">
+                        <label for="color-yellow" class="color-label">
+                            <span class="color-swatch" style="background-color: #FFD700;"></span>
+                            Yellow
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-gray" name="colors" value="Gray" class="color-checkbox">
+                        <label for="color-gray" class="color-label">
+                            <span class="color-swatch" style="background-color: #A9A9A9;"></span>
+                            Gray
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-navy" name="colors" value="Navy" class="color-checkbox">
+                        <label for="color-navy" class="color-label">
+                            <span class="color-swatch" style="background-color: #000080;"></span>
+                            Navy
+                        </label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="color-purple" name="colors" value="Purple" class="color-checkbox">
+                        <label for="color-purple" class="color-label">
+                            <span class="color-swatch" style="background-color: #9370DB;"></span>
+                            Purple
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="color-notes">Additional Color Notes</label>
+                <input type="text" id="color-notes" name="color-notes" placeholder="e.g., pastel shades, bright and bold, earth tones">
+            </div>
+
+            <!-- Design Details -->
+            <div class="form-group">
+                <label for="design-notes">Design Notes & Special Requests *</label>
+                <textarea id="design-notes" name="design-notes" required placeholder="Tell me about your vision! Include any specific patterns, themes, or details you'd like."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="budget">Budget Range</label>
+                <select id="budget" name="budget">
+                    <option value="">Select a budget range...</option>
+                    <option value="under-50">Under $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100-150">$100 - $150</option>
+                    <option value="150-200">$150 - $200</option>
+                    <option value="200-plus">$200+</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+                <small>This helps me recommend appropriate options</small>
+            </div>
+
+            <!-- Inspiration Photos -->
+            <div class="form-group">
+                <label for="inspiration">Inspiration Photos</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="inspiration" name="inspiration" accept="image/*" multiple>
+                    <div class="file-input-label">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        Upload Photos (Optional)
+                    </div>
+                </div>
+                <small>Upload any inspiration images or reference photos</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Submit Custom Order Request</button>
+
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--color-text); opacity: 0.8; font-size: 0.875rem;">
+                I'll review your request and get back to you within 24-48 hours with a quote and estimated timeline.
+            </p>
+        </form>
+
+        <!-- Inspiration Gallery -->
+        <div class="inspiration-gallery">
+            <h3 style="text-align: center; margin-bottom: 2rem;">Custom Work Examples</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/custom/example-1.jpg" alt="Custom blanket example" onerror="this.src='https://via.placeholder.com/300x300/E89F7D/4A3728?text=Custom+Work'">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/custom/example-2.jpg" alt="Custom amigurumi example" onerror="this.src='https://via.placeholder.com/300x300/F5EFE7/4A3728?text=Custom+Work'">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/custom/example-3.jpg" alt="Custom clothing example" onerror="this.src='https://via.placeholder.com/300x300/8B6F47/FFFFFF?text=Custom+Work'">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/custom/example-4.jpg" alt="Custom home decor example" onerror="this.src='https://via.placeholder.com/300x300/E89F7D/4A3728?text=Custom+Work'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Generationally Handmade</h3>
+                    <p>Handcrafted crochet items made with love</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#FAF8F5" stroke-width="2"></path>
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="#FAF8F5"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="custom-orders.html">Custom Orders</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vendor-shows.html">Vendor Shows</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>320 S 12th St</li>
+                        <li>Geneva, NE</li>
+                        <li><a href="mailto:bryleigh@genorationallyhandmade.com">bryleigh@genorationallyhandmade.com</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Generationally Handmade by Bryleigh Hinrichs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script async src="https://cdn.snipcart.com/themes/v3.2.1/default/snipcart.js"></script>
+    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_API_KEY"></div>
+</body>
+</html>
